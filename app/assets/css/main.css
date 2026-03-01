@@ -1,0 +1,9 @@
+
+
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+.layout {
+  height: 100vh !important;
+}
+

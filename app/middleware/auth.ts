@@ -1,7 +1,7 @@
 export default defineNuxtRouteMiddleware(async () => {
   try {
-    await $fetch('/api/me')
-  } catch (err) {
+    await $fetch('/api/auth/me')
+  } catch {
     return navigateTo('/login')
   }
 })

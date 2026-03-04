@@ -1,4 +1,5 @@
+import { AuthService } from '~~/server/services/auth.service';
+
 export default defineEventHandler((event) => {
-  deleteCookie(event, 'token')
-  return { message: 'Logged out' }
+  return AuthService.logout(event)
 })

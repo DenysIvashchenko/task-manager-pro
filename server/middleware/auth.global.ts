@@ -1,9 +1,9 @@
 import jwt from 'jsonwebtoken'
 
 export default defineEventHandler((event) => {
-  if (!event.path.startsWith('/api')) {
-    return
-  }
+  if (!event.path.startsWith('/api')) return
+
+  if (event.path.startsWith('/api/auth')) return
 
   const token = getCookie(event, 'token')
 

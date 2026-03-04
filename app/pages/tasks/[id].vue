@@ -9,7 +9,10 @@
 
 <script setup lang="ts">
 import type { Todo } from '~/types/todo.type';
-import { useTodosApi } from '~/composables/api/todos';
+import { useTodosApi } from '~/composables/api/useTodosApi';
+definePageMeta({
+  middleware: 'auth'
+})
 
 const { id } = useRoute<string>().params
 const { getTodo } = useTodosApi()

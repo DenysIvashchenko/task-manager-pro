@@ -1,6 +1,6 @@
 import jwt from 'jsonwebtoken'
 
-export function requireAuth(event: any) {
+export const requireAuth = (event: any) => {
   const token = getCookie(event, 'token')
 
   if (!token) {

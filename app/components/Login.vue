@@ -1,5 +1,5 @@
 <template>
-  <UForm :validate="validate" :state="state" class="space-y-4" @submit="onSubmit">
+  <UForm :validate="validate" :state="state" class="space-y-4" @submit.prevent="onSubmit">
     <UFormField label="Email" name="email">
       <UInput v-model="state.email" />
     </UFormField>
@@ -8,7 +8,7 @@
       <UInput v-model="state.password" type="password" />
     </UFormField>
 
-    <UButton type="submit">
+    <UButton type="submit" :loading="loading">
       Submit
     </UButton>
   </UForm>
@@ -16,10 +16,16 @@
 
 <script setup lang="ts">
 import type { FormError, FormSubmitEvent } from '@nuxt/ui'
+import { useAuth } from '~/composables/api/useAuth'
+import { useAuthApi } from '~/composables/api/useAuthApi'
 
+const { fetchUser } = useAuth()
+const { login } = useAuthApi()
+
+const loading = ref(false)
 const state = reactive({
-  email: undefined,
-  password: undefined
+  email: '',
+  password: ''
 })
 
 type Schema = typeof state
@@ -33,7 +39,24 @@ const validate = (state: Partial<Schema>): FormError[] => {
 
 const toast = useToast()
 const onSubmit = async (event: FormSubmitEvent<Schema>) => {
-  toast.add({ title: 'Success', description: 'The form has been submitted.', color: 'success' })
-  console.log(event.data)
+  try {
+    loading.value = true
+
+    await login({
+      email: event.data.email,
+      password: event.data.password
+    })
+    await fetchUser()    
+    await navigateTo('/tasks')
+
+  } catch (error: any) {
+    toast.add({
+      title: 'Error',
+      description: error.data?.message || 'Login failed',
+      color: 'error'
+    })
+  } finally {
+    loading.value = false
+  }
 }
 </script>

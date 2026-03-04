@@ -42,11 +42,10 @@
 
 <script setup lang="ts">
 import type { FormSubmitEvent } from '@nuxt/ui'
-import { useTodosApi } from '~/composables/api/todos'
+import { useTodosApi } from '~/composables/api/useTodosApi'
 import type { Todo } from '~/types/todo.type'
 
 const toast  = useToast()
-const form   = useTemplateRef('form')
 const { createTodo } = useTodosApi()
 
 const state = reactive<Omit<Todo, 'id'>>({
@@ -65,14 +64,14 @@ const onSubmit = async (event: FormSubmitEvent<Omit<Todo, 'id'>>) => {
     await createTodo(event.data)
     await refreshNuxtData('todos')
     toast.add({
-      title:       'Todo created',
+      title: 'Todo created',
       description: `"${event.data.title}" added successfully`,
-      color:       'success',
+      color: 'success',
     })
 
-    state.title       = ''
+    state.title = ''
     state.description = ''
-    state.completed   = false
+    state.completed = false
   } catch (err) {
     toast.add({
       title: 'Error',

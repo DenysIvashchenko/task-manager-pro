@@ -13,7 +13,11 @@
 </template>
 
 <script setup lang="ts">
-import { useTodosApi } from '~/composables/api/todos';
+import { useTodosApi } from '~/composables/api/useTodosApi';
+
+definePageMeta({
+  middleware: 'auth'
+})
 
 const { getTodos,  } = useTodosApi()
 const { data: todos } = await useAsyncData('todos', () => getTodos())

@@ -16,10 +16,11 @@ export const TodoService = {
   },
 
   async create(data: any, userId: number) {
+    const uuid = crypto.randomUUID()
     const db = await readDb()
 
     const newTodo = {
-      id: Date.now(),
+      id: uuid,
       title: data.title,
       completed: data.completed ?? false,
       userId

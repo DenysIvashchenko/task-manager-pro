@@ -2,7 +2,7 @@ import type { User } from '~/types/user.type'
 import { useAuthApi } from './useAuthApi'
 
 export const useAuth = () => {
-    const user = useState<any>('auth_user', () => null)
+    const user = useState<User | null>('auth_user', () => null)
     const { logout: logoutApi } = useAuthApi()
 
     const fetchUser = async () => {

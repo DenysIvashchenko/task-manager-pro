@@ -7,18 +7,9 @@ export default defineNuxtConfig({
       }
     }
   },
-
-  nitro: {
-    storage: {
-      db: {
-        driver: 'fs',
-        base: './server/db'
-      }
-    }
-  },
-    runtimeConfig: {
-    jwtSecret: process.env.JWT_SECRET,
-    jwtExpiresIn: process.env.JWT_EXPIRES_IN
+  runtimeConfig: {
+    jwtSecret: '',
+    jwtExpiresIn: ''
   },
   devtools: { enabled: true },
   modules: ['@nuxt/ui', '@nuxt/eslint'],

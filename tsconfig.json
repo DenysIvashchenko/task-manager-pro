@@ -16,6 +16,9 @@
     }
   ],
   "compilerOptions": {
-    "types": ["@types/node"]
+    "types": ["@types/node"],
+    "paths": {
+      "@prisma/client": ["./prisma/generated/client"]
+    }
   }
 }

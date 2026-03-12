@@ -12,6 +12,7 @@
           <li>
             <NuxtLink to="/about" class="nav-link">About</NuxtLink>
           </li>
+          
           <template v-if="user">
             <li>
               <NuxtLink to="/tasks" class="nav-link">Tasks</NuxtLink>
@@ -36,7 +37,6 @@
           </template>
         </ul>
       </nav>
-
     </div>
 
   </header>

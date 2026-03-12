@@ -1,65 +1,54 @@
 export const TodoService = {
   async getAll(userId: number) {
-    const db = await readDb()
-    return db.todos.filter((t: any) => t.userId === userId)
+    return prisma.todo.findMany({
+      where: { userId },
+      orderBy: { createdAt: 'desc' },
+    })
   },
 
   async getById(id: number, userId: number) {
-    const db = await readDb()
-    const todo = db.todos.find((t: any) => t.id === id)
+    const todo = await prisma.todo.findFirst({ where: { id, userId } })
 
-    if (!todo || todo.userId !== userId) {
+    if (!todo)
       throw createError({ statusCode: 404, message: 'Todo not found' })
-    }
 
     return todo
   },
 
-  async create(data: any, userId: number) {
-    const db = await readDb()
-
-    const newTodo = {
-      id: Date.now(),
-      title: data.title,
-      completed: data.completed ?? false,
-      userId
-    }
-
-    db.todos.push(newTodo)
-    await writeDb(db)
-
-    return newTodo
+  async create(data: { title: string; description?: string; completed?: boolean }, userId: number) {
+    return prisma.todo.create({
+      data: {
+        title: data.title,
+        description: data.description ?? null,
+        completed: data.completed ?? false,
+        userId,
+      }
+    })
   },
 
-  async update(id: number, data: any, userId: number) {
-    const db = await readDb()
+  async update(id: number, data: { title?: string; description?: string; completed?: boolean }, userId: number) {
+    const exists = await prisma.todo.findFirst({ where: { id, userId } })
 
-    const todo = db.todos.find((t: any) => t.id === id)
-
-    if (!todo || todo.userId !== userId) {
+    if (!exists)
       throw createError({ statusCode: 404, message: 'Todo not found' })
-    }
 
-    todo.title = data.title ?? todo.title
-    todo.completed = data.completed ?? todo.completed
-
-    await writeDb(db)
-
-    return todo
+    return prisma.todo.update({
+      where: { id },
+      data: {
+        ...(data.title !== undefined && { title: data.title }),
+        ...(data.description !== undefined && { description: data.description }),
+        ...(data.completed !== undefined && { completed: data.completed }),
+      }
+    })
   },
 
   async remove(id: number, userId: number) {
-    const db = await readDb()
+    const exists = await prisma.todo.findFirst({ where: { id, userId } })
 
-    const todo = db.todos.find((t: any) => t.id === id)
-
-    if (!todo || todo.userId !== userId) {
+    if (!exists)
       throw createError({ statusCode: 404, message: 'Todo not found' })
-    }
 
-    db.todos = db.todos.filter((t: any) => t.id !== id)
-    await writeDb(db)
-
+    await prisma.todo.delete({ where: { id } })
     return { message: 'Deleted' }
   }
 }

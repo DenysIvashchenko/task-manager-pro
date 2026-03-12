@@ -15,6 +15,8 @@ definePageMeta({
 })
 
 const { id } = useRoute<string>().params
+useHead({ title: `Tasks — ${id}` })
+
 const { getTodo } = useTodosApi()
 
 const { data: todos, pending, error } = await useAsyncData<Todo>( `todo-${id}`,() => getTodo(+id!))
